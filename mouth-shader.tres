@@ -10,22 +10,21 @@ texture_type = 1
 [sub_resource type="VisualShaderNodeIntParameter" id="VisualShaderNodeIntParameter_683t3"]
 parameter_name = "MouthSelection"
 hint = 1
-max = 3
+max = 6
 default_value_enabled = true
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_i84pm"]
-default_input_values = [0, 0.0, 1, 0.25]
+default_input_values = [0, 0.0, 1, 0.143]
 operator = 2
 
 [sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_683t3"]
-default_input_values = [0, 0.0, 1, 0.5, 2, 0.0]
 op_type = 0
 
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_i84pm"]
 input_name = "uv"
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_683t3"]
-default_input_values = [0, Vector2(0, 0), 1, Vector2(0.25, 0.5)]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.143, 1)]
 op_type = 0
 operator = 2
 

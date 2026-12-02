@@ -1,18 +1,18 @@
 class_name TestLevel
 extends Node3D
 
-@onready var mouth: MeshInstance3D = %Mouth
+@onready var face: MeshInstance3D = %Face
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug-quit"):
 		get_tree().quit()
 	
-	var mouth_mesh_material = mouth.get_active_material(0) as ShaderMaterial
+	var face_material = face.get_active_material(0) as ShaderMaterial
 	if Input.is_action_just_pressed("use-mouth-1"):
-		mouth_mesh_material.set_shader_parameter("MouthSelection", 0)
+		face_material.set_shader_parameter("MouthSelection", 0)
 	elif Input.is_action_just_pressed("use-mouth-2"):
-		mouth_mesh_material.set_shader_parameter("MouthSelection", 1)
+		face_material.set_shader_parameter("MouthSelection", 1)
 	elif Input.is_action_just_pressed("use-mouth-3"):
-		mouth_mesh_material.set_shader_parameter("MouthSelection", 2)
+		face_material.set_shader_parameter("MouthSelection", 2)
 	elif Input.is_action_just_pressed("use-mouth-4"):
-		mouth_mesh_material.set_shader_parameter("MouthSelection", 3)
+		face_material.set_shader_parameter("MouthSelection", 3)
