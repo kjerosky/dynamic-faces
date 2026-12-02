@@ -1,0 +1,58 @@
+[gd_resource type="VisualShader" format=3 uid="uid://ddtqt78g4cohw"]
+
+[ext_resource type="Texture2D" uid="uid://dhm6wnlle8mvj" path="res://face-and-mouths.png" id="1_i84pm"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_i84pm"]
+source = 5
+texture = ExtResource("1_i84pm")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeIntParameter" id="VisualShaderNodeIntParameter_683t3"]
+parameter_name = "MouthSelection"
+hint = 1
+max = 3
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_i84pm"]
+default_input_values = [0, 0.0, 1, 0.25]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_683t3"]
+default_input_values = [0, 0.0, 1, 0.5, 2, 0.0]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_i84pm"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_683t3"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.25, 0.5)]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_a4ij6"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_i84pm"]
+parameter_name = "FaceTexture"
+texture_type = 1
+texture_filter = 1
+
+[resource]
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_i84pm")
+nodes/fragment/2/position = Vector2(120, 260)
+nodes/fragment/3/node = SubResource("VisualShaderNodeIntParameter_683t3")
+nodes/fragment/3/position = Vector2(-1050, 550)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatOp_i84pm")
+nodes/fragment/4/position = Vector2(-710, 520)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorCompose_683t3")
+nodes/fragment/5/position = Vector2(-500, 520)
+nodes/fragment/6/node = SubResource("VisualShaderNodeInput_i84pm")
+nodes/fragment/6/position = Vector2(-730, 170)
+nodes/fragment/7/node = SubResource("VisualShaderNodeVectorOp_683t3")
+nodes/fragment/7/position = Vector2(-420, 110)
+nodes/fragment/8/node = SubResource("VisualShaderNodeVectorOp_a4ij6")
+nodes/fragment/8/position = Vector2(-220, 310)
+nodes/fragment/9/node = SubResource("VisualShaderNodeTexture2DParameter_i84pm")
+nodes/fragment/9/position = Vector2(-260, 580)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 3, 0, 4, 0, 6, 0, 7, 0, 4, 0, 5, 0, 7, 0, 8, 0, 5, 0, 8, 1, 8, 0, 2, 0, 9, 0, 2, 2)
