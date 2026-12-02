@@ -8,7 +8,7 @@ texture = ExtResource("1_i84pm")
 texture_type = 1
 
 [sub_resource type="VisualShaderNodeIntParameter" id="VisualShaderNodeIntParameter_683t3"]
-parameter_name = "MouthSelection"
+parameter_name = "FaceSelection"
 hint = 1
 max = 6
 default_value_enabled = true
