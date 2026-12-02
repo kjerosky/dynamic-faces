@@ -1,10 +1,7 @@
 [gd_resource type="VisualShader" format=3 uid="uid://ddtqt78g4cohw"]
 
-[ext_resource type="Texture2D" uid="uid://dhm6wnlle8mvj" path="res://face-and-mouths.png" id="1_i84pm"]
-
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_i84pm"]
 source = 5
-texture = ExtResource("1_i84pm")
 texture_type = 1
 
 [sub_resource type="VisualShaderNodeIntParameter" id="VisualShaderNodeIntParameter_683t3"]

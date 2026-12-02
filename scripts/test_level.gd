@@ -21,7 +21,7 @@ var current_sentence_visemes_index := 0
 var sentence_visemes: Array = []
 
 func _ready() -> void:
-	var visemes_file := FileAccess.open("test-sentence-visemes.txt",FileAccess.READ)
+	var visemes_file := FileAccess.open("assets/test-sentence-visemes.txt",FileAccess.READ)
 	while !visemes_file.eof_reached():
 		var line := visemes_file.get_line()
 		var line_tokens := line.split("\t")
