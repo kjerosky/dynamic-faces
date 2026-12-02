@@ -16,6 +16,7 @@ const VISEME_NAME_TO_FACE_INDEX := {
 
 var is_playing_sentence := false
 var sentence_elapsed_time := 0.0
+var current_sentence_visemes_index := 0
 
 var sentence_visemes: Array = []
 
@@ -39,6 +40,7 @@ func _process(delta: float) -> void:
 	if !is_playing_sentence and Input.is_action_just_pressed("play-sentence"):
 		is_playing_sentence = true
 		sentence_elapsed_time = 0.0
+		current_sentence_visemes_index = 0
 		
 		test_sentence.play()
 	elif is_playing_sentence:
@@ -49,11 +51,14 @@ func _process(delta: float) -> void:
 	
 	var face_selection := 0
 	if is_playing_sentence:
-		for entry in sentence_visemes:
-			if sentence_elapsed_time >= entry.time:
-				face_selection = entry.viseme_index
-			else:
+		for next_sentence_visemes_index in range(current_sentence_visemes_index + 1, sentence_visemes.size()):
+			var next_sentence_viseme_time = sentence_visemes[next_sentence_visemes_index].time
+			if sentence_elapsed_time < next_sentence_viseme_time:
 				break
+			else:
+				current_sentence_visemes_index = next_sentence_visemes_index
+		
+		face_selection = sentence_visemes[current_sentence_visemes_index].viseme_index
 	
 	var face_material = face.get_active_material(0) as ShaderMaterial
 	face_material.set_shader_parameter("FaceSelection", face_selection)
